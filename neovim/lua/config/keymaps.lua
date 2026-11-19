@@ -53,8 +53,21 @@ map("v", ">", ">gv")
 map("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Below" })
 map("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Above" })
 
--- Read the highlighted block
-map("v", "<leader>zs", ":w !say<CR>", { desc = "Say selected text", silent = true })
+-- Read the highlighted block (async, non-blocking)
+map("v", "<leader>zs", function()
+  -- Preserve register z, yank the visual selection into it, speak async, restore.
+  local save = vim.fn.getreg("z")
+  local savetype = vim.fn.getregtype("z")
+  vim.cmd('noautocmd normal! "zy')
+  vim.system({ "killall", "say" }):wait() -- stop any previous utterance first
+  vim.system({ "say" }, { stdin = vim.fn.getreg("z") })
+  vim.fn.setreg("z", save, savetype)
+end, { desc = "Say selected text", silent = true })
+
+-- Stop any in-progress speech
+map({ "n", "v" }, "<leader>zS", function()
+  vim.system({ "killall", "say" })
+end, { desc = "Stop speaking", silent = true })
 
 -------------------------------------------------------------------------------
 -- COPY / PASTE / REGISTERS
