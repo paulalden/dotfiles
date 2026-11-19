@@ -71,11 +71,9 @@
       "Bash(rake db:purge*)"
     ],
     "defaultMode": "plan",
-    "additionalDirectories": [
-      "/Users/paul/Personal/repos/dotfiles"
-    ]
+    "additionalDirectories": ["/Users/paul/Personal/repos/dotfiles"]
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "SessionStart": [
       {
@@ -87,6 +85,16 @@
           {
             "type": "command",
             "command": "~/.config/tmux/scripts/claude-notify.sh working"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/paul/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/paul/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Preparing build session"
           }
         ]
       }
@@ -110,6 +118,16 @@
             "command": "~/.config/tmux/scripts/claude-notify.sh done"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/paul/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/paul/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -130,6 +148,15 @@
             "command": "~/.config/tmux/scripts/claude-notify.sh working"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r \".tool_input.command // empty\" | grep -Eq \"(^|[^[:alnum:]_-])cut[[:space:]]+(-[a-zA-Z]*c|--characters)\" && { jq -n \"{hookSpecificOutput:{hookEventName:\\\"PreToolUse\\\",permissionDecision:\\\"deny\\\",permissionDecisionReason:\\\"Character truncation is blocked: it cuts code off mid-line. Read the file in full with the Read tool, or use git show or gh api with no width limit.\\\"}}\"; } || true"
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -138,6 +165,17 @@
           {
             "type": "command",
             "command": "~/.config/tmux/scripts/claude-notify.sh working"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/paul/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/paul/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
           }
         ]
       }
@@ -166,7 +204,8 @@
     "pyright-lsp@claude-plugins-official": true,
     "timestamps@dotfiles": true,
     "vibe-wise@anthropic-plugin-directory": true,
-    "context-mode@context-mode": true
+    "context-mode@context-mode": true,
+    "i-have-adhd@i-have-adhd": true
   },
   "extraKnownMarketplaces": {
     "context-mode": {
@@ -186,9 +225,21 @@
         "source": "directory",
         "path": "/Users/paul/Personal/repos/dotfiles/claude/plugins"
       }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
     }
   },
   "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "advisorModel": "opus",
   "autoUpdatesChannel": "stable",
   "tui": "default",
   "timeFormat": "24-hour",
@@ -201,11 +252,7 @@
   "showMessageTimestamps": true,
   "agentPushNotifEnabled": true,
   "autoMode": {
-    "allow": [
-      "$defaults",
-      "Bash(gh pr create:*)",
-      "Bash(docker compose:*)"
-    ],
+    "allow": ["$defaults", "Bash(gh pr create:*)", "Bash(docker compose:*)"],
     "soft_deny": [
       "$defaults",
       "Bash(git push:*origin*main*)",
@@ -238,5 +285,6 @@
       "**Routine under <user>/ prefix**: none observed"
     ],
     "classifyAllShell": true
-  }
+  },
+  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop."
 }
