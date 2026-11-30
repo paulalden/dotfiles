@@ -1,7 +1,7 @@
 {
   "env": {
     "ENABLE_LSP_TOOL": "1",
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/Personal/repos/cc-readable-transcript"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/Personal/repos/cc-readable-transcript:~/Personal/repos/cc-code-map"
   },
   "attribution": {
     "commit": "",
@@ -261,7 +261,7 @@
         "toolBackground": "ansi256(30)",
         "spinner": "ansi256(27)",
         "spinnerBackground": "ansi256(30)",
-        "turnEnd": "ansi256(28)",
+        "turnEnd": "ansi256(32)",
         "turnEndBackground": "ansi256(31)",
         "done": "ansi256(28)",
         "error": "ansi256(29)"
