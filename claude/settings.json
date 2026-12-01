@@ -266,6 +266,15 @@
         "done": "ansi256(28)",
         "error": "ansi256(29)"
       }
+    },
+    "cc-code-map": {
+      "options": {
+        "added": "ansi256(28)",
+        "removed": "ansi256(29)",
+        "changed": "ansi256(27)",
+        "quiet": "ansi256(21)",
+        "picked": "ansi256(30)"
+      }
     }
   },
   "autoUpdatesChannel": "stable",
