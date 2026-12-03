@@ -78,7 +78,7 @@ start() {
 
   tmux new-session -d -s "$SESSION" -x 120 -y 40 "$self run"
   # Seen only through the popup, which has its own title.
-  tmux set -t "=$SESSION" status off
+  tmux set -t "$SESSION" status off
 }
 
 case ${1:-} in
