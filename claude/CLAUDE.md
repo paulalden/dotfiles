@@ -41,6 +41,26 @@ The rules:
 - **Avoid parenthetical asides and em-dash subclauses.** They fragment sentences
   and make the eye double back. Use a separate bullet instead.
 
+## Plans that change code
+
+Put a **Structure** section right after the TL;DR, so I can check the shape
+before any code is written:
+
+- **One bullet per file:** its path in backticks, then what it is for.
+- **One level under it:** each class, module, method or function the plan
+  adds (`+`), changes (`~`) or removes (`-`), with a one-line purpose.
+- **Name it as the code map prints it:** `Order#tax` for a Ruby instance
+  method, `Order.build` for a class method, `Cart.add` in JavaScript or
+  Python.
+
+```
+## Structure
+
+- `lib/order.rb`: totals for an order
+  - `+ Order#tax`: adds VAT at 20%
+  - `~ Order#total`: includes the tax
+```
+
 ## Merging PRs
 
 When I say "merge the PRs", "merge them" or similar, invoke the `pr-merge` skill. Never merge by hand with `gh`.

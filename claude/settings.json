@@ -1,6 +1,7 @@
 {
   "env": {
-    "ENABLE_LSP_TOOL": "1"
+    "ENABLE_LSP_TOOL": "1",
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/Personal/repos/cc-readable-transcript:~/Personal/repos/cc-code-map"
   },
   "attribution": {
     "commit": "",
@@ -73,7 +74,7 @@
     "defaultMode": "plan",
     "additionalDirectories": ["/Users/paul/Personal/repos/dotfiles"]
   },
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -85,6 +86,10 @@
           {
             "type": "command",
             "command": "~/.config/tmux/scripts/claude-notify.sh working"
+          },
+          {
+            "type": "command",
+            "command": "~/.config/tmux/scripts/claude-pane-style.sh on"
           }
         ]
       },
@@ -186,6 +191,10 @@
           {
             "type": "command",
             "command": "~/.config/tmux/scripts/claude-notify.sh clear"
+          },
+          {
+            "type": "command",
+            "command": "~/.config/tmux/scripts/claude-pane-style.sh off"
           }
         ]
       }
@@ -239,11 +248,38 @@
       "effortLevel": "xhigh"
     }
   },
-  "advisorModel": "opus",
+  "advisorModel": "fable",
+  "pluginConfigs": {
+    "cc-readable-transcript": {
+      "options": {
+        "prose": "ansi256(19)",
+        "prompt": "ansi256(20)",
+        "tool": "ansi256(21)",
+        "toolLine": "ansi256(27)",
+        "toolBackground": "ansi256(30)",
+        "spinner": "ansi256(27)",
+        "spinnerBackground": "ansi256(30)",
+        "turnEnd": "ansi256(32)",
+        "turnEndBackground": "ansi256(31)",
+        "done": "ansi256(28)",
+        "error": "ansi256(29)"
+      }
+    },
+    "cc-code-map": {
+      "options": {
+        "added": "ansi256(28)",
+        "removed": "ansi256(29)",
+        "changed": "ansi256(27)",
+        "quiet": "ansi256(21)",
+        "picked": "ansi256(30)"
+      }
+    }
+  },
   "autoUpdatesChannel": "stable",
   "tui": "default",
   "timeFormat": "24-hour",
   "skipWorkflowUsageWarning": true,
+  "theme": "custom:cc-readable-transcript:nord-kitty",
   "editorMode": "normal",
   "verbose": false,
   "preferredNotifChannel": "kitty",
