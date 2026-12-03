@@ -113,12 +113,16 @@ reached() {
 }
 
 notify() {
-  local border=${1:-0} frames=(⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏) tick=0 shown=0
+  local border=${1:-0} frames=(⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏) tick=0 shown left top width window
   local stage=brew step names=() asking='' gone='' spin i n room=$((WIDTH - 5))
   local -a marks texts
 
   # No cursor in it.
   printf '\e[?25l'
+
+  # Its rows inside the border, and where it is.
+  read -r shown left top width window < <(tmux display -p -t "$TMUX_PANE" \
+    '#{pane_height} #{pane_left} #{pane_top} #{pane_width} #{window_id}')
 
   while :; do
     read -r stage <"$STATE" 2>/dev/null || stage=brew
@@ -181,9 +185,16 @@ notify() {
       n=$MAX_ROWS
     fi
 
-    # Grown first, so drawing a row never scrolls it.
+    # Grown first, so drawing a row never scrolls it. tmux 3.7 shrinks the
+    # tiled pane under a floating one it resizes, and never gives the rows
+    # back: there, a new notifier as tall as needed takes this one's place.
     if ((n != shown)); then
-      tmux resize-pane -t "$TMUX_PANE" -y "$((n + border))"
+      if ((border > 0)); then
+        tmux resize-pane -t "$TMUX_PANE" -y "$((n + border))"
+      else
+        tmux new-pane -d -x "$width" -y "$n" -X "$left" -Y "$top" -t "$window" "$self notify 0"
+        exit 0
+      fi
       shown=$n
     fi
 
