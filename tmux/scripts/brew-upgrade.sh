@@ -92,8 +92,9 @@ run() {
   fi
 }
 
-# brew's log as text: its colours and carriage returns gone.
-logged() { sed $'s/\x1b\\[[0-9;]*[A-Za-z]//g; s/\r//g' "$LOG" 2>/dev/null; }
+# brew's log as text: its escape codes gone, \e[?25h among them, and each
+# line it drew over with a carriage return a line of its own.
+logged() { tr '\r' '\n' <"$LOG" 2>/dev/null | sed $'s/\x1b\\[[0-9;?]*[A-Za-z]//g'; }
 
 # The packages brew has started on, in order: one "==> Upgrading NAME"
 # line each, not its "==> Upgrading 3 outdated packages:".
@@ -101,6 +102,9 @@ packages() { logged | sed -nE 's/^==> Upgrading ([^ ]+)$/\1/p' | awk '!seen[$0]+
 
 # Whether brew waits for your password: its last line asks for it.
 asks() { logged | grep -v '^[[:space:]]*$' | tail -1 | grep -q 'Password:'; }
+
+# Before it upgrades anything, brew downloads it all.
+fetching() { logged | grep -qE '^==> (Downloading|Fetching)'; }
 
 # How far the upgrade is: the steps in order.
 reached() {
@@ -114,7 +118,7 @@ reached() {
 
 notify() {
   local border=${1:-0} frames=(⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏) tick=0 shown left top width window
-  local stage=brew step names=() asking='' gone='' spin i n room=$((WIDTH - 5))
+  local stage=brew step names=() asking='' downloading='' gone='' spin i n room=$((WIDTH - 5))
   local -a marks texts
 
   # No cursor in it.
@@ -133,8 +137,9 @@ notify() {
     if ((tick % 5 == 0)); then
       names=()
       while IFS= read -r i; do names+=("$i"); done < <(packages)
-      asking=''
+      asking='' downloading=''
       ((step == 1)) && asks && asking=1
+      ((step == 1 && ${#names[@]} == 0)) && fetching && downloading=1
       tmux has-session -t "=$SESSION" 2>/dev/null || gone=1
     fi
 
@@ -153,7 +158,9 @@ notify() {
     done
 
     if ((${#names[@]} == 0)); then
-      if ((step == 1)); then
+      if ((step == 1)) && [[ -n $downloading ]]; then
+        marks+=("$spin") texts+=('Downloading upgrades')
+      elif ((step == 1)); then
         marks+=("$spin") texts+=('Checking for upgrades')
       else
         marks+=("${GREEN}✔${PLAIN}") texts+=('Homebrew up to date')
