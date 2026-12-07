@@ -265,7 +265,8 @@
         "turnEnd": "ansi256(32)",
         "turnEndBackground": "ansi256(31)",
         "done": "ansi256(28)",
-        "error": "ansi256(29)"
+        "error": "ansi256(29)",
+        "separator": "ansi256(32)"
       }
     },
     "cc-code-map": {
