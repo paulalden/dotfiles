@@ -187,7 +187,7 @@ notify() {
     # The newest rows, under a count of those left out.
     n=${#texts[@]}
     if ((n > MAX_ROWS)); then
-      marks=("$GREY…$PLAIN" "${marks[@]:n-MAX_ROWS+1}")
+      marks=("${GREY}…${PLAIN}" "${marks[@]:n-MAX_ROWS+1}")
       texts=("$((n - MAX_ROWS + 1)) more" "${texts[@]:n-MAX_ROWS+1}")
       n=$MAX_ROWS
     fi
