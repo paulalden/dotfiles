@@ -41,6 +41,23 @@ The rules:
 - **Avoid parenthetical asides and em-dash subclauses.** They fragment sentences
   and make the eye double back. Use a separate bullet instead.
 
+## Examples that compare two tools or approaches
+
+When examples show two tools or approaches doing the same job, present them in
+exactly the same form, so the differences are easy to parse. This applies
+everywhere: chat replies, plans, docs and artifacts.
+
+- **Same shape for each:** if one gets a code block, the other gets a code
+  block. Never a code block for one and a sentence for the other.
+- **One stage at a time:** a heading per stage, then one block per tool under
+  it, in the same tool order every time.
+- **Line for line:** matching lines do the same job. Only the tool-specific
+  parts differ.
+- **Repeat, don't refer:** write the lines out even when they are identical.
+  Never "the same as above".
+- **Same inputs:** give both the same arguments, such as an explicit base, so a
+  difference in output comes from the tool, not the example.
+
 ## Plans that change code
 
 Put a **Structure** section right after the TL;DR, so I can check the shape
