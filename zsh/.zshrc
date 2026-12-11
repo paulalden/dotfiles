@@ -111,4 +111,8 @@ function _cached_eval() {
 source "$ZDOTDIR/user/prompt.sh"
 _cached_eval fzf fzf --zsh
 
+# wt's shell function: wt new/switch/sync/init, reeve init, and esana once its
+# agent exits, change this shell's folder instead of opening a nested shell.
+command -v wt >/dev/null && eval "$(wt shell-init reeve esana)"
+
 [ -x /opt/homebrew/bin/zsh-patina ] && eval "$(/opt/homebrew/bin/zsh-patina activate)"
