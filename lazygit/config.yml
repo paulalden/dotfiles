@@ -43,7 +43,8 @@ git:
     args: ""
   pull:
     mode: "auto" # one of 'auto' | 'merge' | 'rebase' | 'ff-only', auto reads from git configuration
-  skipHookPrefix: WIP
+  skipHookPrefixes:
+    - WIP
   autoFetch: true
   branchLogCmd: "git log --graph --color=always --abbrev-commit --date=relative --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
   overrideGpg: false # prevents lazygit from spawning a separate process when using GPG

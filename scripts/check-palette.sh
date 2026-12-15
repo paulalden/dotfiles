@@ -11,7 +11,7 @@
 # own terminal themes (a separate concern) are exempt, as are the alternative
 # 2049/evergreen theme families.
 #
-# kitty.conf's extra palette slots, color17 to color33, are exempt too: each
+# kitty.conf's extra palette slots, color17 to color34, are exempt too: each
 # gives one role a colour Claude Code's mods name as ansi256(N), so they're
 # exact under tmux, and kitty can't source nord.conf. The rest of kitty.conf
 # is still counted.
@@ -21,7 +21,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 THRESHOLD=4
 # Lines a file may hold without counting: its roles, not a copy.
-EXTRA_SLOTS='^color(1[7-9]|2[0-9]|3[0-3])[[:space:]]'
+EXTRA_SLOTS='^color(1[7-9]|2[0-9]|3[0-4])[[:space:]]'
 CORE=(bf616a d08770 ebcb8b 5e81ac a3be8c 88c0d0 b48ead 74819a 464f62 2e3440 6c86a1 929cb0)
 
 # Whether a file holds a value, less the lines it may hold. The second grep

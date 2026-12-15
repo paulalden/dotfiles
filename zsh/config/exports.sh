@@ -49,6 +49,9 @@ export NODE_ENV=development
 # Increase the function nesting limit to 100 or higher
 export FUNCNEST=100
 
+# Cap esana's parallel test jobs so one run can't fill all 12 cores
+export ESANA_TEST_JOBS=4
+
 export COLORTERM=truecolor
 
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
