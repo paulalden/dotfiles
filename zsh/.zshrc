@@ -126,3 +126,6 @@ command -v reeve >/dev/null && {
 }
 
 [ -x /opt/homebrew/bin/zsh-patina ] && eval "$(/opt/homebrew/bin/zsh-patina activate)"
+
+# wt's tab completion
+eval "$(wt completion zsh)"
