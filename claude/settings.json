@@ -73,9 +73,7 @@
       "Bash(rake db:purge*)"
     ],
     "defaultMode": "plan",
-    "additionalDirectories": [
-      "/Users/paul/Personal/repos/dotfiles"
-    ]
+    "additionalDirectories": ["/Users/paul/Personal/repos/dotfiles"]
   },
   "model": "opus",
   "hooks": {
@@ -294,7 +292,6 @@
   "showTurnDuration": true,
   "showMessageTimestamps": true,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
   "autoMode": {
     "allow": [
       "$defaults",
