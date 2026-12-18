@@ -14,7 +14,14 @@ text=${text%x}
 # bar is now │, which tables and tree output also start lines with, so it
 # can't mark a copy alone. Other copies pass through untouched, and so does
 # any copy the cleaner fails on.
-read -r cmd width < <(tmux display-message -p '#{pane_current_command} #{pane_width}' 2>/dev/null)
+read -r cmd width pid < <(tmux display-message -p '#{pane_current_command} #{pane_width} #{pane_pid}' 2>/dev/null)
+# Claude Code started by a script (esana-bug, say) shares the script's
+# process group, so tmux names the pane after the script. Look for claude in
+# the group the pane's terminal is running.
+if [[ $cmd != claude && -n $pid ]]; then
+  group=$(ps -o tpgid= -p "$pid" 2>/dev/null | tr -d ' ')
+  [[ -n $group ]] && pgrep -g "$group" -x claude >/dev/null 2>&1 && cmd=claude
+fi
 if [[ $cmd == claude || $text == *▌* || $text == *⏺* ]]; then
   if clean=$(printf '%s' "$text" | perl "$(dirname "$0")/copy-clean.pl" "$cmd" "$width" && printf x); then
     text=${clean%x}
