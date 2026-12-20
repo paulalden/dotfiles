@@ -111,21 +111,9 @@ function _cached_eval() {
 source "$ZDOTDIR/user/prompt.sh"
 _cached_eval fzf fzf --zsh
 
-# wt's shell function: wt new/switch/sync/init, reeve init, and esana once its
-# agent exits, change this shell's folder instead of opening a nested shell.
-command -v wt >/dev/null && eval "$(wt shell-init reeve esana)"
-
-# reeve's shell hook: in a local-runtime worktree, exports its env (database,
-# Redis, port) as you cd, so a plain bin/rails c or rspec uses its database.
-# Loads the file reeve shell-init --cache wrote, without running reeve; that
-# file asks reeve again once reeve has changed or moved. Not _cached_eval:
-# that never refreshes.
-command -v reeve >/dev/null && {
-  . "${XDG_CACHE_HOME:-$HOME/.cache}/reeve/shell-init.sh" 2>/dev/null ||
-    eval "$(command reeve shell-init --cache)"
-}
+command -v wt >/dev/null && eval "$(wt shell-init)"
 
 [ -x /opt/homebrew/bin/zsh-patina ] && eval "$(/opt/homebrew/bin/zsh-patina activate)"
 
 # wt's tab completion
-eval "$(wt completion zsh)"
+command -v wt >/dev/null && eval "$(wt completion zsh)"
