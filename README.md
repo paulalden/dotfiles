@@ -106,6 +106,32 @@ All bindings use the tmux prefix (`Ctrl+Space`). Popup windows display a centere
 | `prefix + a a` | Switch between running Claude Code sessions (colour-coded by status) |
 | `prefix + a s` | Toggle the Claude sessions sidebar                                   |
 | `prefix + a A` | Jump straight to the oldest blocked Claude session                   |
+| `prefix + a d` | Dismiss Claude notifications across this session                     |
+| `prefix + a m` | Code map: what Claude changed this session, with each diff           |
+| `prefix + a r` | Read Claude's replies one at a time, newest first, in a popup        |
+| `prefix + a k` | Highlight Claude's newest reply in the pane, in copy mode            |
+
+In the replies popup (`prefix + a r`):
+
+| Key                 | Action                                                  |
+| ------------------- | ------------------------------------------------------- |
+| `Tab` / `Shift-Tab` | Older / newer reply (also `j` / `k`)                    |
+| `Space` / `b`       | Page down / up through the reply (also `PgDn` / `PgUp`) |
+| `s`                 | Read the reply aloud, tinting the line being read       |
+| `s` again           | Stop reading                                            |
+| `q` / `Esc`         | Close, which also stops reading                         |
+
+Speech uses the voice and rate set in System Settings › Accessibility › Spoken Content.
+
+In copy mode after `prefix + a k` (Claude panes only):
+
+| Key         | Action                                   |
+| ----------- | ---------------------------------------- |
+| `Tab`       | Highlight the newer reply, further down  |
+| `Shift-Tab` | Highlight the older reply, further up    |
+| `s`         | Read the highlighted reply aloud         |
+| `s` again   | Stop reading, while still in copy mode   |
+| `q` / `Esc` | Leave copy mode                          |
 
 **Git** (prefix + g, then second key)
 
