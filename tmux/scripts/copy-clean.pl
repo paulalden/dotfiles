@@ -8,10 +8,12 @@
 # 1. The cc-readable-transcript Claude Code mod draws a │ bar beside each line
 #    of a reply and of your own messages, and a └──── line under each, a
 #    reply's carrying the time (older versions drew the bar as ▌, kept your
-#    ❯, and put the time in a line of its own). On lines
-#    that start with the bar, drop it and Claude's ⏺ or an old ❯, then the
-#    indent those lines share (ignoring an old timestamp line), and drop the
-#    border lines, so a copied reply pastes as plain text.
+#    ❯, and put the time in a line of its own). It also draws a ├──── rule
+#    between a reply's sections. Claude Code's own question dialog draws a
+#    │ bar 2 columns in beside the question. On lines that start with either
+#    bar, drop it and Claude's ⏺ or an old ❯, then the indent those lines
+#    share (ignoring an old timestamp line), and drop the border lines and
+#    the rules, so a copied reply or question pastes as plain text.
 #
 # 2. Only when pane-command is "claude": Claude Code draws a written file as
 #    "<n> <code>" rows and an edit as "<n> <+|-| ><code>" rows, and breaks a
@@ -39,18 +41,19 @@ my $claude = ($ARGV[0] // '') eq 'claude';
 my $width = ($ARGV[1] // '') =~ /^\d+$/ ? $ARGV[1] : 0;
 
 # Each row keeps its width and indent as drawn, which the rejoin needs.
-my @rows = map { { t => $_, drawn => length, lead => /^([│▌]? *)/ ? length $1 : 0 } }
+my @rows = map { { t => $_, drawn => length, lead => /^((?:[│▌]|  │)? *)/ ? length $1 : 0 } }
   split /\n/, do { local $/; <STDIN> // '' }, -1;
 
 # 1. The bar
 # The border lines: └──── under your message and └──── 12:34:56 ─ under a
 # reply (older versions drew a ┌──── line over a reply, and blank barred
-# rows inside it). Each, with any blank barred row beside it, becomes one
-# blank line between messages, or goes at either end of the copy.
+# rows inside it), and the ├──── rule between a reply's sections. Each, with
+# any blank barred row beside it, becomes one blank line between messages or
+# sections, or goes at either end of the copy.
 my @kept;
 for my $row (@rows) {
   my $last = $kept[-1];
-  if ($row->{t} =~ /^[└┌]─(?:[─ ]|\d\d:\d\d:\d\d)*$/) {
+  if ($row->{t} =~ /^(?:[└┌]─(?:[─ ]|\d\d:\d\d:\d\d)*|├─+\s*)$/) {
     if ($last && $last->{t} =~ /^[│▌]?\s*$/) { $last->{floor} = 1 }
     else { push @kept, { t => '', drawn => 0, lead => 0, floor => 1 } }
     next;
@@ -61,7 +64,9 @@ for my $row (@rows) {
 @rows = @kept;
 shift @rows while @rows && $rows[0]{floor};
 pop @rows while @rows && $rows[-1]{floor};
-for (@rows) { $_->{kind} = 'bar' if $_->{t} =~ s/^[│▌] ?// }
+# The bar at the left edge, or the question dialog's, 2 columns in. Each row
+# keeps how many columns went with it.
+for (@rows) { @$_{qw(kind cut)} = ('bar', length $1) if $_->{t} =~ s/^([│▌] ?|  │(?: |$))// }
 # A reply's blank first and last rows, at either end of the copy, go.
 my $blank = sub { ($_[0]{kind} // '') eq 'bar' && $_[0]{t} =~ /^\s*$/ };
 shift @rows while @rows && $blank->($rows[0]);
@@ -69,10 +74,10 @@ pop @rows while @rows && $blank->($rows[-1]);
 my @bars = grep { $_->{kind} } @rows;
 if (@bars) {
   # A first row with no bar, above a bar row, is a selection that began at
-  # the text: 4 columns in for a reply, whose rows below are indented, or 2
-  # for your own message, whose rows aren't.
+  # the text: past the bar, and 2 columns more for a reply, whose rows below
+  # are indented. Your own message's rows and a question's aren't.
   if (@rows > 1 && !$rows[0]{kind} && ($rows[1]{kind} // '') eq 'bar') {
-    my $in = $rows[1]{t} =~ /^\S/ ? 2 : 4;
+    my $in = $rows[1]{cut} + ($rows[1]{t} =~ /^\S/ ? 0 : 2);
     $rows[0]{kind} = 'bar';
     $rows[0]{drawn} += $in;
     $rows[0]{lead} = $in;
