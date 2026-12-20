@@ -10,12 +10,12 @@ return {
       borders = true,
       fade_nc = false,
       styles = {
-        comments = "italic",
+        comments = "NONE",
         strings = "NONE",
         keywords = "NONE",
         functions = "NONE",
         variables = "NONE",
-        diagnostics = "italic",
+        diagnostics = "NONE",
       },
       disable = {
         cursorline = false,
