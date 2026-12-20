@@ -5,8 +5,8 @@
 #   claude-reply-nav.sh start|older|newer|say <pane-id>
 #
 # start  enters copy mode and highlights the newest reply
-# older  (Tab) highlights the reply above the cursor
-# newer  (Shift-Tab) highlights the reply below the highlighted one
+# newer  (Tab) highlights the reply below the highlighted one
+# older  (Shift-Tab) highlights the reply above the cursor
 # say    (s) reads the highlighted reply aloud; s again stops
 #
 # The cc-readable-transcript mod ends each piece of Claude's text with a
@@ -127,7 +127,9 @@ case "$action" in
     sed -n "$((from + 1)),$((to + 1))p" "$file" \
       | perl "$dir/copy-clean.pl" claude "$width" \
       | perl -CSD -pe 's/[*`#]//g; s/^\s*[-•]\s+//; s/([^.:!?\s])\s*$/$1./' >"$file.say"
-    nohup say -f "$file.say" >/dev/null 2>&1 &
+    # Its pid is say's: the helper replaces itself with say, in the voice and
+    # at the rate set in System Settings.
+    nohup python3 -I "$dir/claude-replies.py" say "$file.say" >/dev/null 2>&1 &
     echo $! >"$pidfile"
     ;;
 esac

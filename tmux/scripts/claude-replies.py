@@ -6,8 +6,10 @@ transcript and lay them out for reading.
                                      print the list rows, newest first
   render <reply.md> <width>          the reply wrapped at <width>, with headings,
                                      **bold** and `code` coloured
-  speak <reply.md>                   the reply as plain text for `say`: code
-                                     blocks, tables and markdown marks left out
+  read <dir> <n>                     read reply <n> aloud a line at a time,
+                                     tinting that line in the popup's preview
+  say <text>                         read <text> aloud in the voice and at the
+                                     rate set in System Settings
 
 A reply is all the text Claude wrote between one prompt of yours and the next,
 so the notes it leaves between tool calls come with the answer at the end.
@@ -24,6 +26,10 @@ from datetime import datetime
 
 BOLD, CODE, DIM, HEAD, RESET = "\033[1m", "\033[36m", "\033[2m", "\033[1;34m", "\033[0m"
 FG_RESET = "\033[39m"  # ends a code colour inside bold without ending the bold
+SPOKEN = "\033[48;2;67;76;94m"  # the line being read aloud: Nord's #434c5e behind it
+QUIET = "\033[38;2;97;109;133m"  # a list row's number and time: Nord grey10
+WIDTH = 80  # the widest a reply is wrapped; the popup is wider
+PREVIEW = "down,75%,border-top,noinfo"  # keep in step with claude-replies.sh
 LIST_ITEM = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+")
 
 
@@ -151,7 +157,7 @@ def extract(path, outdir):
                 f.write("\n\n".join(item["parts"]) + "\n")
             first = next((l for l in item["parts"][-1].splitlines() if l.strip()), "")
             first = re.sub(r"[*`#]", "", first).strip()
-            rows.append(f"{n}\t{count:>3}/{replies}  {when}  {first}")
+            rows.append(f"{n}\t{QUIET}{count:>2}  {when}{RESET}  {first}")
             count -= 1
             continue
         sections = sections_of(item["text"])
@@ -160,7 +166,7 @@ def extract(path, outdir):
             with open(f"{outdir}/{n}.md", "w", encoding="utf-8") as f:
                 f.write(section + "\n")
             title = heading_of(section)
-            rows.append(f"{n}\t Plan {k}/{len(sections)}  {when}  {title}")
+            rows.append(f"{n}\t{QUIET}    {when}{RESET}  Plan {k}/{len(sections)} · {title}")
     print("\n".join(rows))
 
 
@@ -173,11 +179,13 @@ def style(text):
     return re.sub(r"`([^`\n]+)`", lambda m: span(CODE, m.group(1), FG_RESET), text)
 
 
-def render(path, width):
-    out, in_code = [], False
+def layout(path, width, hi=None):
+    """The reply wrapped at <width>, and the row source line <hi> starts on.
+    That line is drawn on a tint, padded to <width>."""
+    out, in_code, mark = [], False, "\x00"
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()
-    for line in lines:
+    for i, line in enumerate(lines):
         if line.lstrip().startswith("```"):
             in_code = not in_code
             out.append(DIM + "─" * min(width, 40) + RESET)
@@ -188,7 +196,11 @@ def render(path, width):
         elif line.startswith("#"):
             if out and out[-1]:
                 out.append("")
-            out.append(HEAD + line.lstrip("#").strip() + RESET)
+            head = line.lstrip("#").strip()
+            if i == hi:
+                out.append(mark + SPOKEN + HEAD + head.ljust(width) + RESET)
+            else:
+                out.append(HEAD + head + RESET)
         elif not line.strip():
             out.append("")
         else:
@@ -198,17 +210,40 @@ def render(path, width):
                 line, width=width, subsequent_indent=indent,
                 break_long_words=False, break_on_hyphens=False,
             )
-            out.append(style(wrapped))
+            if i == hi:
+                # The tint on every row, kept through the colours' own resets.
+                padded = "\n".join(row.ljust(width) for row in wrapped.split("\n"))
+                styled = style(padded).replace(RESET, RESET + SPOKEN)
+                rows = (SPOKEN + row + RESET for row in styled.split("\n"))
+                out.append(mark + "\n".join(rows))
+            else:
+                out.append(style(wrapped))
     # One blank line between blocks, never two.
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
-    print(text)
+    row = next((k for k, r in enumerate(text.split("\n")) if r.startswith(mark)), 0)
+    return text.replace(mark, ""), row
 
 
-def speak(path):
-    out, in_code = [], False
+def render(path, width):
+    """Print the reply; the line being read aloud, if any, on a tint."""
+    hi = None
+    try:
+        with open(os.path.join(os.path.dirname(path), "speaking")) as f:
+            n, i = f.read().split()
+        if n == os.path.basename(path)[: -len(".md")]:
+            hi = int(i)
+    except (OSError, ValueError):
+        pass
+    print(layout(path, width, hi)[0])
+
+
+def spoken(path):
+    """(source line, text to say) for each line worth reading aloud: code
+    blocks, tables and markdown marks left out."""
+    in_code = False
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()
-    for line in lines:
+    for i, line in enumerate(lines):
         if line.lstrip().startswith("```"):
             in_code = not in_code
             continue
@@ -218,9 +253,80 @@ def speak(path):
         line = LIST_ITEM.sub("", line)
         line = re.sub(r"[*`#>]", "", line).strip()
         if line:
-            # A pause at the end of each line, so bullets don't run together.
-            out.append(line if line[-1] in ".:!?" else line + ".")
-    print("\n".join(out))
+            yield i, line
+
+
+def voice():
+    """`say` options for the voice and rate chosen in System Settings >
+    Accessibility > Spoken Content. Plain `say` doesn't use that voice."""
+    import plistlib
+    import subprocess
+
+    found = subprocess.run(
+        ["defaults", "export", "com.apple.speech.voice.prefs", "-"], capture_output=True
+    )
+    prefs = plistlib.loads(found.stdout) if found.returncode == 0 else {}
+    if not prefs.get("SelectedVoiceName"):
+        return []
+    args = ["-v", prefs["SelectedVoiceName"]]
+    # Rates are kept per voice, by creator and id; an id may be stored signed.
+    chosen = (prefs.get("SelectedVoiceCreator"), prefs.get("SelectedVoiceID", 0) % 2**32)
+    for creator, id_, rate in prefs.get("VoiceRateDataArray", []):
+        if (creator, id_ % 2**32) == chosen:
+            args += ["-r", str(rate)]
+    return args
+
+
+def fzf(work, action):
+    """Send an action to the popup's fzf, through its --listen socket."""
+    import socket
+
+    body = action.encode()
+    try:
+        with socket.socket(socket.AF_UNIX) as sock:
+            sock.settimeout(1)
+            sock.connect(os.path.join(work, "fzf.sock"))
+            sock.sendall(
+                b"POST / HTTP/1.1\r\nHost: fzf\r\nContent-Length: %d\r\n\r\n" % len(body)
+                + body
+            )
+            sock.recv(1024)
+    except OSError:
+        pass
+
+
+def read_aloud(work, n):
+    """Read reply <n> aloud a line at a time, tinting the line being read and
+    scrolling it into view. Stops on SIGTERM (s again, or closing the popup)."""
+    import signal
+    import subprocess
+
+    path, state = f"{work}/{n}.md", f"{work}/speaking"
+    args, saying = voice(), None
+
+    def stop(*_):
+        if saying:
+            saying.kill()
+        if os.path.exists(state):
+            os.remove(state)
+        fzf(work, f"change-preview-window({PREVIEW})+refresh-preview")
+        sys.exit(0)
+
+    signal.signal(signal.SIGTERM, stop)
+    for i, text in spoken(path):
+        with open(state, "w") as f:
+            f.write(f"{n} {i}")
+        row = layout(path, WIDTH, i)[1]
+        # Two rows of what came before stay in view above it.
+        fzf(work, f"change-preview-window({PREVIEW},+{max(1, row - 1)})+refresh-preview")
+        saying = subprocess.Popen(["say", *args, text])
+        saying.wait()
+    stop()
+
+
+def say(path):
+    """Replace this process with `say` reading <path>, in the chosen voice."""
+    os.execvp("say", ["say", "-f", path, *voice()])
 
 
 if __name__ == "__main__":
@@ -228,8 +334,10 @@ if __name__ == "__main__":
     if cmd == "extract":
         extract(sys.argv[2], sys.argv[3])
     elif cmd == "render":
-        render(sys.argv[2], max(20, min(80, int(sys.argv[3]))))
-    elif cmd == "speak":
-        speak(sys.argv[2])
+        render(sys.argv[2], max(20, min(WIDTH, int(sys.argv[3]))))
+    elif cmd == "read":
+        read_aloud(sys.argv[2], sys.argv[3])
+    elif cmd == "say":
+        say(sys.argv[2])
     else:
         sys.exit(__doc__)
