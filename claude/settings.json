@@ -72,8 +72,10 @@
       "Bash(rake db:reset*)",
       "Bash(rake db:purge*)"
     ],
-    "defaultMode": "plan",
-    "additionalDirectories": ["/Users/paul/Personal/repos/dotfiles"]
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "/Users/paul/Personal/repos/dotfiles"
+    ]
   },
   "model": "opus",
   "hooks": {
@@ -161,6 +163,15 @@
           {
             "type": "command",
             "command": "jq -r \".tool_input.command // empty\" | grep -Eq \"(^|[^[:alnum:]_-])cut[[:space:]]+(-[a-zA-Z]*c|--characters)\" && { jq -n \"{hookSpecificOutput:{hookEventName:\\\"PreToolUse\\\",permissionDecision:\\\"deny\\\",permissionDecisionReason:\\\"Character truncation is blocked: it cuts code off mid-line. Read the file in full with the Read tool, or use git show or gh api with no width limit.\\\"}}\"; } || true"
+          }
+        ]
+      },
+      {
+        "matcher": "ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/plan-length-guard.sh"
           }
         ]
       }
@@ -267,7 +278,8 @@
         "done": "ansi256(28)",
         "error": "ansi256(29)",
         "separator": "ansi256(32)",
-        "codeBackground": "ansi256(17)"
+        "codeBackground": "ansi256(17)",
+        "replyWidth": 90
       }
     },
     "cc-code-map": {

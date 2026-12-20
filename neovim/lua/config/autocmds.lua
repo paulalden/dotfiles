@@ -301,3 +301,23 @@ autocmd("BufWritePre", {
     vim.fn.winrestview(save)
   end,
 })
+
+-------------------------------------------------------------------------------
+-- CLAUDE CODE PLANS
+-------------------------------------------------------------------------------
+-- Ctrl+G at Claude Code's plan approval prompt opens the plan here. Show it in a
+-- 90-column zen window with soft wrap, so lines stay short however wide the
+-- terminal is. za folds a section away once read.
+autocmd("BufWinEnter", {
+  group = augroup("claude_plans"),
+  pattern = vim.fn.expand("~") .. "/.claude/plans/*.md",
+  callback = function(args)
+    if vim.b[args.buf].claude_plan_zen then
+      return
+    end
+    vim.b[args.buf].claude_plan_zen = true
+    vim.schedule(function()
+      Snacks.zen({ win = { width = 90, wo = { wrap = true, linebreak = true, breakindent = true } } })
+    end)
+  end,
+})

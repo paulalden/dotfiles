@@ -82,9 +82,27 @@ everywhere: chat replies, plans, docs and artifacts.
 - **Same inputs:** give both the same arguments, such as an explicit base, so a
   difference in output comes from the tool, not the example.
 
+## Plan length and shape
+
+Long plans are hard for me to digest. These rules apply to every plan file and
+ExitPlanMode plan.
+
+- **Reading budget: 40 lines.** Everything above the appendix fits on one
+  screen, blank lines not counted. A hook sends a longer plan back to you.
+- **Order:** TL;DR, **Decisions for you**, **Structure** (plans that change
+  code), then **Steps**.
+- **Decisions for you:** each choice I must make, with your recommendation.
+  Write "None" when there are none.
+- **Steps:** one line each, at most 8. Needing more means splitting into phases.
+- **Big work in phases:** plan phase 1 in full and list later phases one line
+  each. I approve one phase at a time.
+- **Detail goes in the appendix:** start it with a `## Appendix` heading. Code,
+  file-by-file notes, test lists and risks go there. I may skip it.
+- **No code blocks above the appendix,** apart from the Structure tree.
+
 ## Plans that change code
 
-Put a **Structure** section right after the TL;DR, so I can check the shape
+Put a **Structure** section after Decisions for you, so I can check the shape
 before any code is written:
 
 - **One bullet per file:** its path in backticks, then what it is for.
@@ -130,3 +148,62 @@ Never push a branch whose upstream has a different name (for example one
 tracking `origin/staging`), and never push into another worktree's branch. PRs
 for the work use that branch as their head. After every push, say which
 worktree, branch and PR it reached.
+
+## Behavioral guidelines
+
+### 1. Think Before Coding
+Don't assume. Don't hide confusion. Surface tradeoffs.
+
+Before implementing:
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them — don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
+
+### 2. Simplicity First
+Minimum code that solves the problem. Nothing speculative.
+
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+### 3. Surgical Changes
+Touch only what you must. Clean up only your own mess.
+
+When editing existing code:
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it — don't delete it.
+
+When your changes create orphans:
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+The test: every changed line should trace directly to the user's request.
+
+### 4. Goal-Driven Execution
+Define success criteria. Loop until verified.
+
+Transform tasks into verifiable goals:
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
+### 5. Stop Signals
+Stop and tell me what is happening instead of pushing on when:
+
+- **Looping:** the same fix has failed twice, or you are undoing your own change.
+- **Unasked features:** you are about to add something I didn't ask for.
+- **Weakened tests:** you would delete, skip or loosen a test to make it pass.

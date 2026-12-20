@@ -51,8 +51,10 @@ SYMLINKS=(
   ~/.default-gems
   ~/.claude/CLAUDE.md
   ~/.claude/settings.json
+  ~/.claude/keybindings.json
   ~/.claude/statusline-command.sh
   ~/.claude/hooks/context-mode-cache-heal.mjs
+  ~/.claude/hooks/plan-length-guard.sh
 )
 
 for link in "${SYMLINKS[@]}"; do
