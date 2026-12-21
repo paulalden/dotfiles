@@ -307,7 +307,8 @@ autocmd("BufWritePre", {
 -------------------------------------------------------------------------------
 -- Ctrl+G at Claude Code's plan approval prompt opens the plan here. Show it in a
 -- 90-column zen window with soft wrap, so lines stay short however wide the
--- terminal is. za folds a section away once read.
+-- terminal is, on a solid backdrop with no gutter. za folds a section away once
+-- read.
 autocmd("BufWinEnter", {
   group = augroup("claude_plans"),
   pattern = vim.fn.expand("~") .. "/.claude/plans/*.md",
@@ -317,7 +318,26 @@ autocmd("BufWinEnter", {
     end
     vim.b[args.buf].claude_plan_zen = true
     vim.schedule(function()
-      Snacks.zen({ win = { width = 90, wo = { wrap = true, linebreak = true, breakindent = true } } })
+      -- A solid backdrop, so the buffer behind doesn't show through at the
+      -- sides; no numbers, fold column, spell marks or guide, just the text.
+      Snacks.zen({
+        win = {
+          width = 90,
+          backdrop = { transparent = false, blend = 0 },
+          wo = {
+            wrap = true,
+            linebreak = true,
+            breakindent = true,
+            number = false,
+            relativenumber = false,
+            statuscolumn = "",
+            signcolumn = "no",
+            foldcolumn = "0",
+            colorcolumn = "",
+            spell = false,
+          },
+        },
+      })
     end)
   end,
 })
