@@ -46,6 +46,7 @@ yabai --restart-service
 - `sketchybar/`: Status bar configuration with custom plugins and scripts
 - `claude/`: Claude Code settings, hooks, statusline, and local plugins (marketplace + timestamps)
   - `settings.json`, `CLAUDE.md`, `statusline-command.sh` and the hooks in `claude/hooks/` are symlinked into `~/.claude/`, so edits apply to every Claude Code session at once
+  - The two Claude Code mods are separate repos cloned to `~/Personal/repos/`: cc-readable-transcript (frames, row tints, and in `bin/` the reply popup, reply jumping and copy cleaner) and cc-code-map (the change map, and in `bin/` and `claude-hooks/` the tuicr review, plan hooks and commit per turn). `settings.json` and `tmux/config/keybindings.conf` point at them
 
 ### Neovim Configuration
 - **Plugin Manager**: Lazy.nvim. Plugins load at startup by default (`lazy = false`); a spec must opt in to lazy loading.

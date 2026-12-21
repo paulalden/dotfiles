@@ -124,7 +124,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/commit-per-turn.sh"
+            "command": "~/Personal/repos/cc-code-map/claude-hooks/commit-per-turn.sh"
           }
         ]
       },
@@ -180,7 +180,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/plan-length-guard.sh"
+            "command": "~/Personal/repos/cc-code-map/claude-hooks/plan-length-guard.sh"
           }
         ]
       }
@@ -191,7 +191,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/plan-decision-note.sh"
+            "command": "~/Personal/repos/cc-code-map/claude-hooks/plan-decision-note.sh"
           }
         ]
       },

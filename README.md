@@ -389,7 +389,7 @@ and make it executable with `chmod +x ~/.claude/anthropic_key.sh`.
 
 ### Plans
 
-The plan rules are in `claude/CLAUDE.md` ("Plan length and shape"). Two hooks in `claude/hooks/` back them up:
+The plan rules are in `claude/CLAUDE.md` ("Plan length and shape"). Two hooks in [cc-code-map](https://github.com/paulalden/cc-code-map)'s `claude-hooks/` back them up, run from `~/Personal/repos/cc-code-map`:
 
 - **`plan-length-guard.sh`** (PreToolUse on ExitPlanMode) sends a plan back to Claude when more than 40 non-blank lines sit above its `## Appendix`. After two tries it lets the plan through. `CLAUDE_PLAN_BUDGET` changes the limit, and `CLAUDE_PLAN_GUARD=off` turns it off.
 - **`plan-decision-note.sh`** (PostToolUse on ExitPlanMode) asks Claude, once you approve a plan, to write a short "why" note to `~/.claude/decisions/<repo>/<date>-<plan title>.md`. It holds the context, the decision, the alternatives and the consequences. The notes stay out of the repo. `CLAUDE_DECISION_NOTES=off` turns it off.
@@ -398,7 +398,7 @@ At the approval prompt, `Ctrl+G` opens the plan in Neovim. Files in `~/.claude/p
 
 ### Commit per turn
 
-`claude/hooks/commit-per-turn.sh` (a Stop hook) commits what Claude changed each time it finishes a turn, with your prompt as the message, so `git log` or lazygit reads as a step-by-step story. It's off unless a repo opts in:
+`commit-per-turn.sh` (a Stop hook, in cc-code-map's `claude-hooks/`) commits what Claude changed each time it finishes a turn, with your prompt as the message, so `git log` or lazygit reads as a step-by-step story. It's off unless a repo opts in:
 
 ```bash
 git config claude.commitPerTurn true     # in the repo, to switch it on
