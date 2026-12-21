@@ -12,7 +12,7 @@
 
 ## Your three reading problems, and what fixes each
 
-**Done on 20 December 2026:** Kitty font 15, line height 125%, padding 30. Line height cut to 110% on 21 December 2026, as 125% made popups look odd. Replies capped at 90 columns by a new cc-readable-transcript option, `replyWidth`. A lone pane can't be narrowed in tmux. Tool rows raised to 4.6:1, italics off in onenord, and stop signals added to CLAUDE.md.
+**Done on 20 December 2026:** Kitty font 15, line height 125%, padding 30. Line height cut to 110% on 21 December 2026, as 125% made popups look odd. Replies capped at 90 columns by a new cc-readable-transcript option, `replyWidth`; the cap was dropped on 21 December 2026, once row tints marked the line starts. A lone pane can't be narrowed in tmux. Tool rows raised to 4.6:1, italics off in onenord, and stop signals added to CLAUDE.md.
 
 **Done on 21 December 2026:** row tints. cc-readable-transcript 0.18.0 has a `rowTint` option that bands every other paragraph and bullet. It is set to Kitty slot `color22`, `#353b48`.
 
