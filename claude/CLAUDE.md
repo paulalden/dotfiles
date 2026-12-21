@@ -22,7 +22,7 @@ HARD RULE. Never give a support copy, preview or stack by its bare name.
 ## Text to copy and paste
 
 HARD RULE. Anything I give you to copy must paste exactly as written. The
-cc-readable-transcript mod's tmux copy cleaner (`tmux/scripts/copy-clean.pl`)
+cc-readable-transcript mod's tmux copy cleaner (`bin/copy-clean.pl` in that repo)
 strips only the reply's own bar and borders.
 
 - **Plain paragraphs or a code block only:** client replies, emails, Slack messages, commands.

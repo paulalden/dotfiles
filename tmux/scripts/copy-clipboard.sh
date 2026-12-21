@@ -10,9 +10,9 @@ text=${text%x}
 
 # Copies from a Claude Code pane, or carrying Claude's ⏺ or the old ▌ bar (a
 # transcript left in the scrollback after Claude exits), go through
-# copy-clean.pl to drop the bar and line numbers and rejoin wrapped lines. The
-# bar is now │, which tables and tree output also start lines with, so it
-# can't mark a copy alone. Other copies pass through untouched, and so does
+# copy-clean.pl, from the cc-readable-transcript plugin, to drop the bar and
+# line numbers and rejoin wrapped lines. The bar is now │, which tables and
+# tree output also start lines with, so it can't mark a copy alone. Other copies pass through untouched, and so does
 # any copy the cleaner fails on.
 read -r cmd width pid < <(tmux display-message -p '#{pane_current_command} #{pane_width} #{pane_pid}' 2>/dev/null)
 # Claude Code started by a script (esana-bug, say) shares the script's
@@ -23,7 +23,7 @@ if [[ $cmd != claude && -n $pid ]]; then
   [[ -n $group ]] && pgrep -g "$group" -x claude >/dev/null 2>&1 && cmd=claude
 fi
 if [[ $cmd == claude || $text == *▌* || $text == *⏺* ]]; then
-  if clean=$(printf '%s' "$text" | perl "$(dirname "$0")/copy-clean.pl" "$cmd" "$width" && printf x); then
+  if clean=$(printf '%s' "$text" | perl "$HOME/Personal/repos/cc-readable-transcript/bin/copy-clean.pl" "$cmd" "$width" && printf x); then
     text=${clean%x}
   fi
 fi
