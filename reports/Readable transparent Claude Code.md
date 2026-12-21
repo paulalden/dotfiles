@@ -59,7 +59,7 @@
 
 ## Transparency gaps your current setup leaves open
 
-**Done on 21 December 2026:** claude-inline-review.nvim, under `<leader>v` and pinned to the commit that was read first. tuicr on `prefix a v`, which pastes your review into Claude's prompt. vibe-wise removed. The decision-record hook and commit per turn are planned as phases 2 and 3.
+**Done on 21 December 2026:** claude-inline-review.nvim, under `<leader>v` and pinned to the commit that was read first. tuicr on `prefix a v`, which pastes your review into Claude's prompt. vibe-wise removed. Decision notes: `plan-decision-note.sh` asks for a short "why" note in `~/.claude/decisions/<repo>/` on each approved plan. Commit per turn is planned as phase 3.
 
 ### Review with a reply channel
 

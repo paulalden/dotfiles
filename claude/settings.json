@@ -74,7 +74,8 @@
     ],
     "defaultMode": "auto",
     "additionalDirectories": [
-      "/Users/paul/Personal/repos/dotfiles"
+      "/Users/paul/Personal/repos/dotfiles",
+      "/Users/paul/.claude/decisions"
     ]
   },
   "model": "opus",
@@ -177,6 +178,15 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/plan-decision-note.sh"
+          }
+        ]
+      },
       {
         "hooks": [
           {

@@ -45,7 +45,7 @@ yabai --restart-service
 - `yabai/`: Window manager configuration requiring special macOS permissions
 - `sketchybar/`: Status bar configuration with custom plugins and scripts
 - `claude/`: Claude Code settings, hooks, statusline, and local plugins (marketplace + timestamps)
-  - `settings.json`, `CLAUDE.md`, `statusline-command.sh` and the hook are symlinked into `~/.claude/`, so edits apply to every Claude Code session at once
+  - `settings.json`, `CLAUDE.md`, `statusline-command.sh` and the hooks in `claude/hooks/` are symlinked into `~/.claude/`, so edits apply to every Claude Code session at once
 
 ### Neovim Configuration
 - **Plugin Manager**: Lazy.nvim. Plugins load at startup by default (`lazy = false`); a spec must opt in to lazy loading.

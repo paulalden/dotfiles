@@ -385,6 +385,15 @@ echo "sk-........."
 
 and make it executable with `chmod +x ~/.claude/anthropic_key.sh`.
 
+### Plans
+
+The plan rules are in `claude/CLAUDE.md` ("Plan length and shape"). Two hooks in `claude/hooks/` back them up:
+
+- **`plan-length-guard.sh`** (PreToolUse on ExitPlanMode) sends a plan back to Claude when more than 40 non-blank lines sit above its `## Appendix`. After two tries it lets the plan through. `CLAUDE_PLAN_BUDGET` changes the limit, and `CLAUDE_PLAN_GUARD=off` turns it off.
+- **`plan-decision-note.sh`** (PostToolUse on ExitPlanMode) asks Claude, once you approve a plan, to write a short "why" note to `~/.claude/decisions/<repo>/<date>-<plan title>.md`. It holds the context, the decision, the alternatives and the consequences. The notes stay out of the repo. `CLAUDE_DECISION_NOTES=off` turns it off.
+
+At the approval prompt, `Ctrl+G` opens the plan in Neovim. Files in `~/.claude/plans/` open in a 90-column zen window with wrapping on.
+
 ### Session status in tmux
 
 When Claude Code runs inside a tmux pane, every window shows what its session

@@ -55,6 +55,7 @@ SYMLINKS=(
   ~/.claude/statusline-command.sh
   ~/.claude/hooks/context-mode-cache-heal.mjs
   ~/.claude/hooks/plan-length-guard.sh
+  ~/.claude/hooks/plan-decision-note.sh
 )
 
 for link in "${SYMLINKS[@]}"; do
