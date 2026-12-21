@@ -124,6 +124,14 @@
         "hooks": [
           {
             "type": "command",
+            "command": "~/.claude/hooks/commit-per-turn.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "~/.config/tmux/scripts/claude-notify.sh done"
           }
         ]

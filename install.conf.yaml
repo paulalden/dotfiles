@@ -37,6 +37,7 @@
       claude/hooks/context-mode-cache-heal.mjs
     ~/.claude/hooks/plan-length-guard.sh: claude/hooks/plan-length-guard.sh
     ~/.claude/hooks/plan-decision-note.sh: claude/hooks/plan-decision-note.sh
+    ~/.claude/hooks/commit-per-turn.sh: claude/hooks/commit-per-turn.sh
 
 - shell:
     - [brew bundle --file=homebrew/Brewfile, Installing Homebrew packages]

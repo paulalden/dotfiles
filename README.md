@@ -394,6 +394,17 @@ The plan rules are in `claude/CLAUDE.md` ("Plan length and shape"). Two hooks in
 
 At the approval prompt, `Ctrl+G` opens the plan in Neovim. Files in `~/.claude/plans/` open in a 90-column zen window with wrapping on.
 
+### Commit per turn
+
+`claude/hooks/commit-per-turn.sh` (a Stop hook) commits what Claude changed each time it finishes a turn, with your prompt as the message, so `git log` or lazygit reads as a step-by-step story. It's off unless a repo opts in:
+
+```bash
+git config claude.commitPerTurn true     # in the repo, to switch it on
+git config --unset claude.commitPerTurn  # to switch it off
+```
+
+It commits everything git doesn't ignore, new files included, and skips a repo mid-merge, rebase or cherry-pick. Squash the commits before pushing.
+
 ### Session status in tmux
 
 When Claude Code runs inside a tmux pane, every window shows what its session
