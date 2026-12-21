@@ -110,6 +110,7 @@ All bindings use the tmux prefix (`Ctrl+Space`). Popup windows display a centere
 | `prefix + a m` | Code map: what Claude changed this session, with each diff           |
 | `prefix + a r` | Read Claude's replies one at a time, newest first, in a popup        |
 | `prefix + a k` | Highlight Claude's newest reply in the pane, in copy mode            |
+| `prefix + a v` | Review Claude's changes in tuicr (`c` comment, `y` export, `:q` quit); the review is pasted into Claude's prompt |
 
 In the replies popup (`prefix + a r`):
 
@@ -293,6 +294,24 @@ Run RSpec tests from within Neovim using `neotest` with the `neotest-rspec` adap
 | `:A`                  | Jump to alternate file (e.g. model → test)       |
 | `:R`                  | Jump to related file (e.g. migration → schema)   |
 | `gf`                  | Enhanced go-to-file that understands Rails paths |
+
+### Reviewing Claude's edits
+
+`claude-inline-review.nvim` shows each change Claude Code made, hunk by hunk, in the real buffers, to accept or reject. Its Claude Code mod, `nvim-inline-review`, records each file before Claude's first edit. The plugin is pinned to the commit that was read before installing.
+
+| Binding      | Description                    |
+| ------------ | ------------------------------ |
+| `<leader>vv` | Start or resume the review     |
+| `]h` / `[h`  | Next / previous hunk           |
+| `<leader>va` | Accept the hunk                |
+| `<leader>vx` | Reject the hunk                |
+| `<leader>vA` | Accept the whole file          |
+| `<leader>vX` | Reject the whole file          |
+| `<leader>vn` | Next file                      |
+| `<leader>vl` | List the files to review       |
+| `<leader>vq` | Quit the review                |
+
+Set `/config diffTool=terminal` in Claude Code, so edits don't also open a diff.
 
 ## ZSH
 

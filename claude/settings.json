@@ -224,11 +224,11 @@
     "understand-anything@understand-anything": true,
     "pyright-lsp@claude-plugins-official": true,
     "timestamps@dotfiles": true,
-    "vibe-wise@anthropic-plugin-directory": true,
     "context-mode@context-mode": true,
     "i-have-adhd@i-have-adhd": true,
     "superpowers@claude-plugins-official": false,
-    "skill-creator@claude-plugins-official": false
+    "skill-creator@claude-plugins-official": false,
+    "nvim-inline-review@nvim-inline-review": true
   },
   "extraKnownMarketplaces": {
     "context-mode": {
@@ -253,6 +253,12 @@
       "source": {
         "source": "github",
         "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "nvim-inline-review": {
+      "source": {
+        "source": "github",
+        "repo": "rohitsrao/claude-inline-review.nvim"
       }
     }
   },
