@@ -134,6 +134,8 @@ In copy mode after `prefix + a k` (Claude panes only):
 | `s` again   | Stop reading, while still in copy mode   |
 | `q` / `Esc` | Leave copy mode                          |
 
+Outside tmux, or inside Claude Code itself, `/replies` opens the same list in a pane: `j` / `k` older and newer, `s` to read aloud, `Esc` back.
+
 The replies popup, reply jumping and the copy cleaner live in the [cc-readable-transcript](https://github.com/paulalden/cc-readable-transcript) plugin's `bin/`, cloned to `~/Personal/repos/cc-readable-transcript`. The code map popup (`prefix + a m`) lives in [cc-code-map](https://github.com/paulalden/cc-code-map)'s `bin/` the same way.
 
 **Git** (prefix + g, then second key)

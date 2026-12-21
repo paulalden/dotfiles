@@ -16,6 +16,8 @@
 
 **Done on 21 December 2026:** row tints. cc-readable-transcript 0.18.0 has a `rowTint` option that bands every other paragraph and bullet. It is set to Kitty slot `color22`, `#353b48`.
 
+**Done on 21 December 2026:** `/replies`, in cc-readable-transcript 0.19.0: the replies popup as a pane inside Claude Code, with speech, so it works without tmux.
+
 ### Eyes flutter around large blocks
 
 - **Fix: short chunks.** Make replies short bullets with headings, and review code one hunk at a time (claude-inline-review.nvim, tuicr).
