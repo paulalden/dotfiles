@@ -18,6 +18,8 @@
 
 **Done on 21 December 2026:** `/replies`, in cc-readable-transcript 0.19.0: the replies popup as a pane inside Claude Code, with speech, so it works without tmux.
 
+**Done on 22 December 2026:** in cc-readable-transcript 0.20.0, `/replies` reads a reply a heading, paragraph or bullet at a time, and tints the part being read, in Kitty slot `color35`. The `replyWidth` option no longer fails on plain replies.
+
 ### Eyes flutter around large blocks
 
 - **Fix: short chunks.** Make replies short bullets with headings, and review code one hunk at a time (claude-inline-review.nvim, tuicr).
