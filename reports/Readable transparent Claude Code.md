@@ -20,6 +20,8 @@
 
 **Done on 22 December 2026:** in cc-readable-transcript 0.20.0, `/replies` reads a reply a heading, paragraph or bullet at a time, and tints the part being read, in Kitty slot `color35`. The `replyWidth` option no longer fails on plain replies.
 
+**Done on 22 December 2026, later:** dim text in the nord-kitty theme raised from 1.4:1 to 4.8:1, so "Worked for 12s" and reply times are readable. The part read aloud in `/replies` moved to its own, stronger blue, Kitty slot `color36`.
+
 ### Eyes flutter around large blocks
 
 - **Fix: short chunks.** Make replies short bullets with headings, and review code one hunk at a time (claude-inline-review.nvim, tuicr).
