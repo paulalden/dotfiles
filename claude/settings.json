@@ -305,7 +305,7 @@
         "separator": "ansi256(32)",
         "codeBackground": "ansi256(17)",
         "rowTint": "ansi256(22)",
-        "spokenBackground": "ansi256(35)"
+        "spokenBackground": "ansi256(36)"
       }
     },
     "cc-code-map": {
