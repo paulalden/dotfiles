@@ -13,6 +13,11 @@ cd ~/Personal/repos/dotfiles
 
 # 2. Run the install script — it does everything else
 ./install
+
+# 3. Clone the two Claude Code mods, which settings.json and the tmux keys
+#    point at
+git clone https://github.com/paulalden/cc-readable-transcript ~/Personal/repos/cc-readable-transcript
+git clone https://github.com/paulalden/cc-code-map ~/Personal/repos/cc-code-map
 ```
 
 `./install` handles the rest:
