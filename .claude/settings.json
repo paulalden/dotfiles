@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/claude-check-edit.sh",
+            "timeout": 30,
+            "statusMessage": "Running CI's checks on the file"
+          }
+        ]
+      }
+    ]
+  }
+}

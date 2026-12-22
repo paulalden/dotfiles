@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a comprehensive macOS development environment dotfiles repository focused on productivity tools and workflows. The setup includes window management (Yabai), terminal emulation (Kitty), multiplexing (Tmux), text editing (Neovim), and shell configuration (ZSH).
+This is a comprehensive macOS development environment dotfiles repository focused on productivity tools and workflows. The setup includes window management (Yabai), terminal emulation (Kitty), multiplexing (Tmux), text editing (Neovim), shell configuration (ZSH), and Claude Code settings with two readability mods.
 
 ## Installation and Setup Commands
 
@@ -81,6 +81,10 @@ yabai --restart-service
 ### Gotchas
 - `install.conf.yaml`: entries under `link:` must keep 4-space indentation, or dotbot fails. Run `yamllint install.conf.yaml` after editing.
 - `uninstall` has a hardcoded symlink list. Update it whenever a link is added to or removed from `install.conf.yaml` or `install.wm.yaml`.
+
+### Claude Code in this repo
+- `.claude/settings.json` runs `scripts/claude-check-edit.sh` after each Edit or Write: CI's checks on that file. A failure comes back to fix.
+- `/add-link <target> <source>` (`.claude/skills/add-link/`) adds a symlink to the install YAML and `uninstall`, then runs yamllint.
 
 ### Path Configuration
 - Custom PATH setup in `zsh/config/exports.sh` prioritizes Homebrew tools
