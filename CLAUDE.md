@@ -74,7 +74,7 @@ yabai --restart-service
 - Terminal applications configured for macOS (Kitty)
 
 ### Plugin Management
-- Neovim plugins auto-install on first run via Lazy.nvim
+- Neovim plugins auto-install on first run via Lazy.nvim, at the versions in `neovim/lazy-lock.json`. Commit that file after `:Lazy update`
 - Tmux plugins install automatically during `./install`; add new ones with `<prefix> + I`, update with `<prefix> + U` (TPM)
 - ZSH plugins are not tracked. `zsh_add_plugin` in `zsh/user/packages.sh` clones each one into `zsh/plugins/` on first shell start. Add new ones in `zsh/.zshrc`; syntax-highlighting must stay last.
 

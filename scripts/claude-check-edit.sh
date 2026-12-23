@@ -25,7 +25,7 @@ case "$rel" in
   zsh/*.sh | zsh/.zshrc | zsh/.zshenv) out=$(zsh -n "$rel" 2>&1) ;;
   *.sh | install | uninstall) out=$(bash -n "$rel" 2>&1 && shellcheck --severity=error "$rel" 2>&1) ;;
   neovim/lua/*.lua) out=$(stylua --check "$rel" 2>&1) ;;
-  install*.yaml) out=$(yamllint "$rel" 2>&1) ;;
+  install*.yaml) out=$(yamllint --strict "$rel" 2>&1) ;;
   *) exit 0 ;;
 esac || {
   printf 'CI would fail on %s:\n%s\n' "$rel" "$out" >&2

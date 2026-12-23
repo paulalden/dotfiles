@@ -38,6 +38,13 @@
 
 - shell:
     - [brew bundle --file=homebrew/Brewfile, Installing Homebrew packages]
+    - description: Cloning the Claude Code mods
+      command: |
+        for mod in cc-readable-transcript cc-code-map; do
+          test -d ~/Personal/repos/$mod ||
+            git clone https://github.com/paulalden/$mod \
+              ~/Personal/repos/$mod || exit 1
+        done
     - description: Installing TPM
       command: |
         test -f ~/.config/tmux/plugins/tpm/tpm ||

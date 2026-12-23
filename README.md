@@ -10,13 +10,9 @@ in Nord colours.
 git clone https://github.com/YOUR_USER/dotfiles.git ~/Personal/repos/dotfiles
 cd ~/Personal/repos/dotfiles
 
-# 2. Install: Homebrew, links, packages, tmux plugins and macOS defaults
+# 2. Install: Homebrew, links, packages, the two Claude Code mods, tmux
+#    plugins and macOS defaults
 ./install
-
-# 3. Clone the two Claude Code mods, which settings.json and the tmux keys
-#    point at
-git clone https://github.com/paulalden/cc-readable-transcript ~/Personal/repos/cc-readable-transcript
-git clone https://github.com/paulalden/cc-code-map ~/Personal/repos/cc-code-map
 ```
 
 - **Window management is optional:** `./install` asks before setting up
@@ -95,8 +91,8 @@ The prefix is `Ctrl+Space`.
   reads one aloud, `q` leaves.
 - **In tuicr:** `c` comments, `y` exports, `:q` pastes the review into
   Claude's prompt.
-- **Where these live:** in the two mod repos' `bin/` folders, cloned in
-  step 3.
+- **Where these live:** in the two mod repos' `bin/` folders, cloned by
+  `./install`.
 
 ## Shell
 
@@ -112,11 +108,14 @@ The prefix is `Ctrl+Space`.
 - **Plugins:** cloned into `zsh/plugins/` on first start. Update one with
   `git -C zsh/plugins/<name> pull`.
 - **Prompt:** `zsh/user/prompt.sh`.
+- **Startup cache:** fzf and `wt` setup is cached in `~/.cache/zsh/`. If `wt`
+  completions look out of date, run `rm ~/.cache/zsh/*`.
 - **Secrets:** `~/secrets.sh`, outside the repo.
 
 ## Neovim
 
-Ruby-focused, with the built-in LSP, Treesitter and Snacks.
+Ruby-focused, with the built-in LSP, Treesitter and Snacks. Plugin versions
+are pinned in `neovim/lazy-lock.json`; commit it after `:Lazy update`.
 
 **Debugging** (`nvim-dap` with `rdbg`, from the `debug` gem)
 
@@ -205,7 +204,7 @@ Sketchybar, Kitty, tmux and Neovim.
 into `~/.claude/`. Keep secrets in `~/.claude/settings.local.json`, which
 isn't tracked.
 
-**Plugins:** cc-readable-transcript and cc-code-map, cloned in step 3, plus
+**Plugins:** cc-readable-transcript and cc-code-map, cloned by `./install`, plus
 context-mode, i-have-adhd, understand-anything, nvim-inline-review,
 claude-code-setup, the LSP plugins and the local `timestamps` plugin in
 `claude/plugins/`.

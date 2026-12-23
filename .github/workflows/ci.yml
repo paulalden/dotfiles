@@ -31,6 +31,11 @@ jobs:
             | grep -vE '^zsh/' \
             | xargs shellcheck --severity=error
 
+      - name: Yamllint (install files)
+        run: |
+          sudo apt-get install -y -qq yamllint
+          yamllint --strict install.conf.yaml install.wm.yaml
+
       - name: Stylua check (neovim/lua)
         uses: JohnnyMorganz/stylua-action@v4
         with:
