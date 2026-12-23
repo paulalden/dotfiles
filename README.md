@@ -202,8 +202,9 @@ Sketchybar, Kitty, tmux and Neovim.
 ## Claude Code
 
 `claude/settings.json`, `claude/CLAUDE.md` and the status line are linked
-into `~/.claude/`. Keep secrets in `~/.claude/settings.local.json`, which
-isn't tracked.
+into `~/.claude/`. This repo is public, so keep work details out of them:
+private instructions go in `~/.claude/rules/`, and private settings in a file
+outside the repo, loaded with `claude --settings <file>`.
 
 **Plugins:** cc-readable-transcript and cc-code-map, cloned in step 3, plus
 context-mode, i-have-adhd, understand-anything, nvim-inline-review,

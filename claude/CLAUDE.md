@@ -4,20 +4,11 @@
 
 Never assume you know the answer to a question. Research and find concrete answers. If that is not possible, admit the gap immediately.
 
-Never rely on stale data. A finding from earlier in the session, from before a context summary, or from a file or report is an assumption, not a fact. Before building on it or telling me it is true, re-run the read-only database check (for ExamTrack staging: the `~/.examtrack/mysql/*.cnf` file, SELECT and EXPLAIN only, never print credentials) and say what the fresh query returned. If the database or tunnel is unreachable, say so and stop. Do not fall back on the old result. In an esana support worktree (a `.esana/` folder at its top), esana denies `mysql`: the check there is `esana support query` on the ticket's copy. Check the specific rows involved, and never claim something is absent from a truncated or filtered query.
+Never rely on stale data. A finding from earlier in the session, from before a context summary, or from a file or report is an assumption, not a fact. Before building on it or telling me it is true, re-run the read-only database check (SELECT and EXPLAIN only, never print credentials) and say what the fresh query returned. If the database or tunnel is unreachable, say so and stop. Do not fall back on the old result. Check the specific rows involved, and never claim something is absent from a truncated or filtered query.
 
 Never waffle, over-describe or add narrative. Keep all answers short and to the point.
 
 Bulleted lists are preferred over paragraphs.
-
-## Support copies and previews: full URLs only
-
-HARD RULE. Never give a support copy, preview or stack by its bare name.
-
-- **Always the full URL:** `https://lcme-staging-pr831.support.etdev.co.uk/`, never `lcme-staging-pr831`.
-- **Name the page when one is meant:** the exact page to sign in on or test, not just the host.
-- **Everywhere:** chat replies, status lists, next steps, plans, PR bodies and ticket notes.
-- **Backticks don't excuse it:** a bare name in code formatting is still a bare name.
 
 ## Text to copy and paste
 
@@ -123,31 +114,6 @@ before any code is written:
 ## Merging PRs
 
 When I say "merge the PRs", "merge them" or similar, invoke the `pr-merge` skill. Never merge by hand with `gh`.
-
-## ExamTrack branch workflow
-
-Applies only when the session's repo matches both checks below. Otherwise ignore
-this section.
-
-- **Worktree layout:** `git rev-parse --git-common-dir` ends in `/.bare`.
-- **Support branches:** `git branch -r --list origin/support origin/support-staging`
-  prints at least one branch.
-
-When both match, invoke the `fixing-live-and-staging` skill before creating a
-branch or worktree, opening or retargeting a PR, promoting, releasing, or
-handling a backport or sync PR. If the skill is not installed on this machine,
-say so and carry on.
-
-**Branch name = worktree path from `.bare`.** In a `wt` worktree, the branch pushed
-to GitHub is named exactly as the worktree's path relative to the directory that
-holds `.bare` (for example, the worktree `<repo>/bugs/bug-123` pushes branch
-`bugs/bug-123`). Work and push from the session's own worktree.
-Do not create another worktree or branch name for the same work unless asked.
-Push with `git push -u origin <name>` so the upstream is the same-named branch.
-Never push a branch whose upstream has a different name (for example one
-tracking `origin/staging`), and never push into another worktree's branch. PRs
-for the work use that branch as their head. After every push, say which
-worktree, branch and PR it reached.
 
 ## Behavioral guidelines
 
