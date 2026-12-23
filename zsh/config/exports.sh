@@ -54,4 +54,4 @@ export ESANA_TEST_JOBS=4
 
 export COLORTERM=truecolor
 
-export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
+export RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/homebrew/opt/openssl@3"

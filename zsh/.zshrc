@@ -96,12 +96,13 @@ ulimit -Sn 10240 # Increase the default number of sockers (helps with rspec test
 # Extras
 ################################################################################
 
-# Cache eval output for faster startup (regenerate with: rm ~/.cache/zsh/*)
+# Cache eval output for faster startup. Rebuilt when the program is newer than
+# its cache; to rebuild by hand: rm ~/.cache/zsh/*
 function _cached_eval() {
   local name=$1; shift
   local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
   local cache_file="$cache_dir/$name.zsh"
-  if [[ ! -f "$cache_file" || ! -s "$cache_file" ]]; then
+  if [[ ! -s "$cache_file" || "${commands[$1]:A}" -nt "$cache_file" ]]; then
     mkdir -p "$cache_dir"
     "$@" > "$cache_file"
   fi
@@ -111,9 +112,9 @@ function _cached_eval() {
 source "$ZDOTDIR/user/prompt.sh"
 _cached_eval fzf fzf --zsh
 
-command -v wt >/dev/null && eval "$(wt shell-init)"
+command -v wt >/dev/null && _cached_eval wt-init wt shell-init
 
 [ -x /opt/homebrew/bin/zsh-patina ] && eval "$(/opt/homebrew/bin/zsh-patina activate)"
 
 # wt's tab completion
-command -v wt >/dev/null && eval "$(wt completion zsh)"
+command -v wt >/dev/null && _cached_eval wt-completion wt completion zsh
