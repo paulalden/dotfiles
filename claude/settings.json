@@ -281,13 +281,11 @@
       }
     }
   },
-  "effortLevel": "xhigh",
   "modelSettings": {
-    "claude-opus-5-5": {
+    "claude-opus-5-6": {
       "effortLevel": "medium"
     }
   },
-  "advisorModel": "fable",
   "pluginConfigs": {
     "cc-readable-transcript": {
       "options": {
@@ -318,7 +316,7 @@
       }
     }
   },
-  "autoUpdatesChannel": "stable",
+  "autoUpdatesChannel": "latest",
   "tui": "default",
   "timeFormat": "24-hour",
   "skipWorkflowUsageWarning": true,

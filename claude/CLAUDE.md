@@ -140,8 +140,8 @@ say so and carry on.
 
 **Branch name = worktree path from `.bare`.** In a `wt` worktree, the branch pushed
 to GitHub is named exactly as the worktree's path relative to the directory that
-holds `.bare` (this session's worktree `/Users/paul/Dev/UwlSystem/bugs/bug-229`
-pushes branch `bugs/bug-229`). Work and push from the session's own worktree.
+holds `.bare` (for example, the worktree `<repo>/bugs/bug-123` pushes branch
+`bugs/bug-123`). Work and push from the session's own worktree.
 Do not create another worktree or branch name for the same work unless asked.
 Push with `git push -u origin <name>` so the upstream is the same-named branch.
 Never push a branch whose upstream has a different name (for example one
