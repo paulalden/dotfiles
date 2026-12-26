@@ -9,7 +9,7 @@
 #   done     -> blue ●     (finished, waiting for you)
 #   clear    -> no dot     (session ended)
 #
-# Wired in claude/settings.json:
+# Wired in cc-setup's claude/settings.json:
 #   SessionStart/UserPromptSubmit/Pre+PostToolUse -> working
 #   Notification permission/elicitation            -> urgent
 #   Stop                                           -> done (see below)

@@ -54,6 +54,7 @@ SYMLINKS=(
   ~/.claude/keybindings.json
   ~/.claude/statusline-command.sh
   ~/.claude/hooks/context-mode-cache-heal.mjs
+  ~/.claude/skills/pr-summary
 )
 
 for link in "${SYMLINKS[@]}"; do

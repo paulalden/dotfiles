@@ -29,22 +29,15 @@
     ~/.config/zsh: zsh
     ~/.asdfrc: asdfrc
     ~/.default-gems: default-gems
-    ~/.claude/CLAUDE.md: claude/CLAUDE.md
-    ~/.claude/settings.json: claude/settings.json
-    ~/.claude/keybindings.json: claude/keybindings.json
-    ~/.claude/statusline-command.sh: claude/statusline-command.sh
-    ~/.claude/hooks/context-mode-cache-heal.mjs:
-      claude/hooks/context-mode-cache-heal.mjs
 
 - shell:
     - [brew bundle --file=homebrew/Brewfile, Installing Homebrew packages]
-    - description: Cloning the Claude Code mods
+    - description: Setting up Claude Code (cc-setup)
       command: |
-        for mod in cc-readable-transcript cc-code-map; do
-          test -d ~/Personal/repos/$mod ||
-            git clone https://github.com/paulalden/$mod \
-              ~/Personal/repos/$mod || exit 1
-        done
+        test -d ~/Personal/repos/cc-setup ||
+          git clone https://github.com/paulalden/cc-setup \
+            ~/Personal/repos/cc-setup || exit 1
+        ~/Personal/repos/cc-setup/install
     - description: Installing TPM
       command: |
         test -f ~/.config/tmux/plugins/tpm/tpm ||

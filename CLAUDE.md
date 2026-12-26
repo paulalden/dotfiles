@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a comprehensive macOS development environment dotfiles repository focused on productivity tools and workflows. The setup includes window management (Yabai), terminal emulation (Kitty), multiplexing (Tmux), text editing (Neovim), shell configuration (ZSH), and Claude Code settings with two readability mods.
+This is a comprehensive macOS development environment dotfiles repository focused on productivity tools and workflows. The setup includes window management (Yabai), terminal emulation (Kitty), multiplexing (Tmux), text editing (Neovim), shell configuration (ZSH), and Claude Code, whose setup is in the separate cc-setup repo.
 
 ## Installation and Setup Commands
 
@@ -44,9 +44,9 @@ yabai --restart-service
 - `zsh/`: ZSH configuration with modular loading (exports, aliases, fzf, vim mode)
 - `yabai/`: Window manager configuration requiring special macOS permissions
 - `sketchybar/`: Status bar configuration with custom plugins and scripts
-- `claude/`: Claude Code settings, hooks, statusline, and local plugins (marketplace + timestamps)
-  - `settings.json`, `CLAUDE.md`, `statusline-command.sh` and the hooks in `claude/hooks/` are symlinked into `~/.claude/`, so edits apply to every Claude Code session at once
-  - The two Claude Code mods are separate repos cloned to `~/Personal/repos/`: cc-readable-transcript (frames, row tints, and in `bin/` the reply popup, reply jumping and copy cleaner) and cc-code-map (the change map, and in `bin/` and `claude-hooks/` the tuicr review, plan hooks and commit per turn). `settings.json` and `tmux/config/keybindings.conf` point at them
+- Claude Code's setup is not in this repo. It is in cc-setup, cloned to `~/Personal/repos/cc-setup` by `./install`
+  - `settings.json`, `CLAUDE.md`, `keybindings.json`, `statusline-command.sh`, a hook and the `pr-summary` skill are symlinked from there into `~/.claude/`, so edits apply to every Claude Code session at once
+  - The two Claude Code mods are separate repos cloned to `~/Personal/repos/`: cc-readable-transcript (frames, row tints, and in `bin/` the reply popup, reply jumping and copy cleaner) and cc-code-map (the change map, and in `bin/` and `claude-hooks/` the tuicr review, plan hooks and commit per turn). cc-setup's `settings.json` and `tmux/config/keybindings.conf` point at them
 
 ### Neovim Configuration
 - **Plugin Manager**: Lazy.nvim. Plugins load at startup by default (`lazy = false`); a spec must opt in to lazy loading.
@@ -80,7 +80,7 @@ yabai --restart-service
 
 ### Gotchas
 - `install.conf.yaml`: entries under `link:` must keep 4-space indentation, or dotbot fails. Run `yamllint install.conf.yaml` after editing.
-- `uninstall` has a hardcoded symlink list. Update it whenever a link is added to or removed from `install.conf.yaml` or `install.wm.yaml`.
+- `uninstall` has a hardcoded symlink list. Update it whenever a link is added to or removed from `install.conf.yaml` or `install.wm.yaml`, or from cc-setup's `install`.
 
 ### Claude Code in this repo
 - `.claude/settings.json` runs `scripts/claude-check-edit.sh` after each Edit or Write: CI's checks on that file. A failure comes back to fix.

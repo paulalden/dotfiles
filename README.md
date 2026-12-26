@@ -10,7 +10,7 @@ in Nord colours.
 git clone https://github.com/YOUR_USER/dotfiles.git ~/Personal/repos/dotfiles
 cd ~/Personal/repos/dotfiles
 
-# 2. Install: Homebrew, links, packages, the two Claude Code mods, tmux
+# 2. Install: Homebrew, links, packages, Claude Code's setup, tmux
 #    plugins and macOS defaults
 ./install
 ```
@@ -200,16 +200,12 @@ Sketchybar, Kitty, tmux and Neovim.
 
 ## Claude Code
 
-`claude/settings.json`, `claude/CLAUDE.md` and the status line are linked
-into `~/.claude/`. Keep secrets in `~/.claude/settings.local.json`, which
-isn't tracked.
+The setup has its own repo, [cc-setup](https://github.com/paulalden/cc-setup):
+rules, settings, plugins, skills and status line. `./install` clones it to
+`~/Personal/repos/cc-setup` and runs its installer, which links the files into
+`~/.claude/` and fetches the mods. It also works without these dotfiles.
 
-**Plugins:** cc-readable-transcript and cc-code-map, cloned by `./install`, plus
-context-mode, i-have-adhd, understand-anything, nvim-inline-review,
-claude-code-setup, the LSP plugins and the local `timestamps` plugin in
-`claude/plugins/`.
-
-**Plans:** the rules are in `claude/CLAUDE.md`. Two cc-code-map hooks back
+**Plans:** the rules are in cc-setup's `claude/CLAUDE.md`. Two cc-code-map hooks back
 them up:
 
 - **`plan-length-guard.sh`:** sends back a plan over 40 lines above its
@@ -251,4 +247,4 @@ Each tmux window shows what its Claude session is doing.
 - **Banner:** bottom right while a session waits. After 60s off screen, a
   macOS notification.
 - **Scripts:** `tmux/scripts/claude-*.sh`, called by hooks in
-  `claude/settings.json`. Restart Claude sessions after changing them.
+  cc-setup's `claude/settings.json`. Restart Claude sessions after changing them.
