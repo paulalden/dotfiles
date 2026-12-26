@@ -73,16 +73,44 @@ echo ""
 
 echo "Step 2: Uninstall Homebrew packages"
 echo "------------------------------------"
-read -rp "Uninstall Homebrew packages from Brewfile? (y/N) " answer
-if [[ "$answer" =~ ^[Yy]$ ]]; then
-  if command -v brew &>/dev/null; then
-    brew bundle cleanup --file="${BASEDIR}/homebrew/Brewfile" --force
-    info "Homebrew packages uninstalled"
+
+# The Brewfile's packages of one kind (formula or cask) that are installed.
+installed_from_brewfile() {
+  brew bundle list --file="${BASEDIR}/homebrew/Brewfile" "--$1" 2>/dev/null |
+    grep -Fxf <(brew list "--$1" --full-name 2>/dev/null) || true
+}
+
+# `brew deps` prints a line per installed package: "name: dep dep".
+if command -v brew &>/dev/null && deps=$(brew deps --installed 2>/dev/null); then
+  formulae=$(installed_from_brewfile formula)
+  casks=$(installed_from_brewfile cask)
+
+  # Keep what a package outside the list needs. With those out, brew can ignore
+  # dependencies: it would refuse the whole list over a build-only one.
+  needed=$(awk -F': *' 'NR == FNR { listed[$0]; next } !($1 in listed) { print $2 }' \
+      <(echo "$formulae") <(echo "$deps") | tr ' ' '\n' | sort -u)
+  kept=$(grep -Fxf <(echo "$needed") <<<"$formulae" || true)
+  formulae=$(grep -vFxf <(echo "$needed") <<<"$formulae" || true)
+
+  echo "Installed packages from the Brewfile:"
+  printf '%s\n' "$formulae" "$casks" | sed '/^$/d; s/^/  - /'
+  [ -z "$kept" ] || echo "Kept, as other packages need them:" $kept
+  echo ""
+  read -rp "Uninstall the packages listed above? (y/N) " answer
+  if [[ "$answer" =~ ^[Yy]$ ]]; then
+    failed=""
+    [ -z "$formulae" ] || brew uninstall --formula --ignore-dependencies $formulae || failed=1
+    [ -z "$casks" ] || brew uninstall --cask $casks || failed=1
+    if [ -z "$failed" ]; then
+      info "Homebrew packages uninstalled"
+    else
+      warn "Some packages were not uninstalled, see Homebrew's messages above"
+    fi
   else
-    warn "Homebrew not found, skipping"
+    info "Skipped Homebrew package removal"
   fi
 else
-  info "Skipped Homebrew package removal"
+  warn "Homebrew not found or not working, skipping"
 fi
 
 echo ""
@@ -93,8 +121,9 @@ echo "Step 3: Remove tmux plugins"
 echo "----------------------------"
 read -rp "Remove TPM and tmux plugins? (y/N) " answer
 if [[ "$answer" =~ ^[Yy]$ ]]; then
-  if [ -d ~/.config/tmux/plugins ]; then
-    rm -rf ~/.config/tmux/plugins
+  # Not through ~/.config/tmux: step 1 has removed that link.
+  if [ -d "${BASEDIR}/tmux/plugins" ]; then
+    rm -rf "${BASEDIR}/tmux/plugins"
     info "Removed tmux plugins"
   else
     warn "No tmux plugins directory found"
