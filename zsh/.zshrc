@@ -39,9 +39,6 @@ autoload -Uz colors && colors
 
 autoload -Uz compinit
 
-# User-installed completion scripts (e.g. wt). Must precede `compinit` so it
-# indexes them on the first run.
-fpath=("${ZDOTDIR:-$HOME}/completions" $fpath)
 # asdf completions (must be added to fpath before compinit)
 fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
 
@@ -104,9 +101,11 @@ function _cached_eval() {
   local cache_file="$cache_dir/$name.zsh"
   if [[ ! -s "$cache_file" || "${commands[$1]:A}" -nt "$cache_file" ]]; then
     mkdir -p "$cache_dir"
-    "$@" > "$cache_file"
+    # By way of a temporary file, so a command that fails can't spoil the cache.
+    "$@" > "$cache_file.$$" && [[ -s "$cache_file.$$" ]] && mv -f "$cache_file.$$" "$cache_file"
+    rm -f "$cache_file.$$"
   fi
-  source "$cache_file"
+  [[ ! -s "$cache_file" ]] || source "$cache_file"
 }
 
 source "$ZDOTDIR/user/prompt.sh"
