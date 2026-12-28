@@ -19,6 +19,8 @@ cd ~/Personal/repos/dotfiles
   yabai, skhd, sketchybar and borders, which need SIP partly disabled.
 - **Afterwards:** open a new terminal. Neovim installs its plugins on first
   launch.
+- **Moving from another Mac,** or from an older version of this setup: follow
+  [MIGRATION.md](MIGRATION.md).
 - **Needs:** Apple Silicon macOS and Xcode Command Line Tools.
 - **Optional:** an SSH key at `~/.ssh/id_rsa`, and private variables in
   `~/secrets.sh`.
